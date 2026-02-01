@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: good-afternoon-web
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    autoDeploy: true
+
+  - type: cron
+    name: good-afternoon-cron
+    env: python
+    schedule: "30 6 * * *"   # 12:00 PM IST = 06:30 UTC
+    buildCommand: pip install -r requirements.txt
+    startCommand: python cron_send.py
+    autoDeploy: true
